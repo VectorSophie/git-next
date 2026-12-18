@@ -10,7 +10,10 @@
     "url": "https://github.com/VectorSophie"
   },
   "homepage": "https://github.com/VectorSophie/git-next",
-  "repository": "https://github.com/VectorSophie/git-next",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VectorSophie/git-next"
+  },
   "documentation": "https://github.com/VectorSophie/git-next#mcp-server-claude-code--ai-agents",
   "support": "https://github.com/VectorSophie/git-next/issues",
   "license": "MIT",
@@ -62,6 +65,7 @@
     }
   ],
   "compatibility": {
-    "claude_desktop": ">=0.10.0"
+    "claude_desktop": ">=0.10.0",
+    "platforms": ["darwin", "linux", "win32"]
   }
 }

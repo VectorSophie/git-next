@@ -4,6 +4,8 @@ before:
   hooks:
     - go mod tidy
     - go test ./...
+    # MCP Bundle for Claude Desktop / the Anthropic Directory (needs npx).
+    - ./scripts/build-mcpb.sh {{ .Version }}
 
 builds:
   - id: git-next
@@ -65,6 +67,8 @@ release:
     name: git-next
   draft: false
   prerelease: auto
+  extra_files:
+    - glob: build/mcpb/git-next.mcpb
 
 # Homebrew cask (GoReleaser's replacement for the deprecated `brews` formula
 # pipe). The tap repository github.com/VectorSophie/homebrew-tap does not

@@ -35,11 +35,11 @@ builds:
 
 archives:
   - id: git-next
-    format: tar.gz
+    formats: [tar.gz]
     name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}{{ with .Arm }}v{{ . }}{{ end }}{{ with .Mips }}_{{ . }}{{ end }}"
     format_overrides:
       - goos: windows
-        format: zip
+        formats: [zip]
     files:
       - README.md
       - LICENSE
@@ -66,26 +66,36 @@ release:
   draft: false
   prerelease: auto
 
-brews:
-  - repository:
+# Homebrew cask (GoReleaser's replacement for the deprecated `brews` formula
+# pipe). The tap repository github.com/VectorSophie/homebrew-tap does not
+# exist yet, so upload is skipped: the cask is only rendered into dist/.
+# To publish: create the tap repo, add a HOMEBREW_TAP_GITHUB_TOKEN secret with
+# write access to it, and remove `skip_upload`.
+homebrew_casks:
+  - name: git-next
+    ids: [git-next]
+    repository:
       owner: VectorSophie
       name: homebrew-tap
-      # Requires a HOMEBREW_TAP_GITHUB_TOKEN secret with repo write access
-      # to github.com/VectorSophie/homebrew-tap
-      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
-    directory: Formula
+      token: '{{ envOrDefault "HOMEBREW_TAP_GITHUB_TOKEN" "" }}'
+    directory: Casks
+    skip_upload: true
     homepage: https://github.com/VectorSophie/git-next
     description: "A deterministic Git safety oracle for humans, CI, and coding agents"
-    license: MIT
-    test: |
-      system "#{bin}/git-next --version"
-    install: |
-      bin.install "git-next"
-    extra_install: |
-      # Shell completions
-      bash_completion.install Utils.safe_popen_read("#{bin}/git-next", "completion", "bash") => "git-next"
-      zsh_completion.install Utils.safe_popen_read("#{bin}/git-next", "completion", "zsh") => "_git-next"
-      fish_completion.install Utils.safe_popen_read("#{bin}/git-next", "completion", "fish") => "git-next.fish"
+    binaries: [git-next]
+    hooks:
+      post:
+        # Release binaries are not notarized; drop the quarantine attribute
+        # so macOS will run them (and so completions can be generated).
+        install_steps: |
+          if OS.mac?
+            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/git-next"]
+          end
+    generate_completions_from_executable:
+      executable: git-next
+      args: [completion]
+      base_name: git-next
+      shells: [bash, zsh, fish]
 
 nfpms:
   - id: git-next
@@ -93,7 +103,7 @@ nfpms:
     file_name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}{{ with .Arm }}v{{ . }}{{ end }}"
     homepage: https://github.com/VectorSophie/git-next
     description: "A deterministic Git safety oracle for humans, CI, and coding agents"
-    maintainer: VectorSophie <jay7math.com>
+    maintainer: VectorSophie <jay7math@gmail.com>
     license: MIT
     vendor: VectorSophie
     formats:

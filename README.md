@@ -119,7 +119,7 @@ See [`docs/AGENT_USAGE.md`](docs/AGENT_USAGE.md) for integration examples with C
 claude mcp add --transport stdio --scope user git-next -- git-next mcp
 ```
 
-**Claude Desktop bundle** — `git-next.mcpb` bundles the macOS (Apple Silicon), Linux (x86-64) and Windows (x86-64) binaries. Rebuild it from source with `scripts/build-mcpb.sh [VERSION]` (needs Go and `npx`; output in `build/mcpb/`). Releases built with GoReleaser attach it as a release asset.
+**Claude Desktop bundle** — [`git-next.mcpb`](git-next.mcpb) bundles the macOS (Apple Silicon), Linux (x86-64) and Windows (x86-64) binaries; open it with Claude Desktop to install. The copy in the repository root is kept at its existing path so current links keep working; releases tagged after v0.5.0 also attach it as a release asset. Rebuild it from source with `scripts/build-mcpb.sh [VERSION]` (needs Go and `npx`; output in `build/mcpb/`) and copy the result over `git-next.mcpb` when the committed bundle should be refreshed.
 
 **Tools exposed to the agent:**
 

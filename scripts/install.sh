@@ -2,7 +2,7 @@
 set -e
 
 # git-next installer
-# Usage: curl -sfL https://raw.githubusercontent.com/VectorSophie/git-next/main/scripts/install.sh | sh
+# Usage: curl -sfL https://raw.githubusercontent.com/VectorSophie/git-next/master/scripts/install.sh | sh
 # Pin a version: VERSION=v0.3.3 curl -sfL ... | sh
 
 REPO="VectorSophie/git-next"

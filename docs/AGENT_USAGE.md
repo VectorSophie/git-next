@@ -129,7 +129,7 @@ jobs:
 
       - name: Install git-next
         run: |
-          curl -sfL https://raw.githubusercontent.com/VectorSophie/git-next/main/scripts/install.sh | sh
+          curl -sfL https://raw.githubusercontent.com/VectorSophie/git-next/master/scripts/install.sh | sh
 
       - name: Block critical issues
         run: git-next ci --fail-on critical --format github

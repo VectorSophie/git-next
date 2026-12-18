@@ -46,7 +46,7 @@ Active: 2  Suppressed: 0
 
 ```bash
 # Using the install script
-curl -sfL https://raw.githubusercontent.com/VectorSophie/git-next/main/scripts/install.sh | sh
+curl -sfL https://raw.githubusercontent.com/VectorSophie/git-next/master/scripts/install.sh | sh
 
 # Or with Go
 go install github.com/VectorSophie/git-next/cmd/git-next@latest
@@ -54,7 +54,7 @@ go install github.com/VectorSophie/git-next/cmd/git-next@latest
 # Or clone and build
 git clone https://github.com/VectorSophie/git-next
 cd git-next
-go build -o git-next cmd/git-next/main.go
+go build -o git-next ./cmd/git-next
 ```
 
 ---
